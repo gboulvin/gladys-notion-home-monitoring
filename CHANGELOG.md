@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Notion Home Monitoring integration, created from the Gladys JavaScript template.
+- Notion cloud client (email and password) and one Gladys device per Notion sensor: leak, open/close, smoke and temperature, polled at a configurable interval.
+- Scene triggers _Leak detected_, _Smoke alarm_ and _Door or window changed_, scene action _Refresh the sensors_, and the _Notion monitoring_ dashboard widget.
+- "Test the connection" button, and en/fr/de/es texts and documentation.
+
+### Removed
+
+- The template's demo devices, weather provider and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-notion-home-monitoring/commits/main

@@ -4,78 +4,86 @@
   "name": "Notion Home Monitoring",
   "description": {
     "en": "Notion monitoring sensors: open/close, leak, smoke, temperature",
-    "fr": "Intégration Notion Home Monitoring pour Gladys Assistant.",
-    "de": "Notion Home Monitoring-Integration für Gladys Assistant.",
-    "es": "Integración de Notion Home Monitoring para Gladys Assistant."
+    "fr": "Capteurs Notion : ouverture, fuite, fumée et température",
+    "de": "Notion-Sensoren: Öffnung, Leck, Rauch und Temperatur",
+    "es": "Sensores Notion: apertura, fugas, humo y temperatura"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-notion-home-monitoring:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-notion-home-monitoring/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Notion account",
+        "fr": "Compte Notion",
+        "de": "Notion-Konto",
+        "es": "Cuenta de Notion"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the email and password of your Notion account. They are only sent to the Notion cloud.",
+        "fr": "Connectez-vous avec l'email et le mot de passe de votre compte Notion. Ils ne sont envoyés qu'au cloud Notion.",
+        "de": "Melden Sie sich mit E-Mail und Passwort Ihres Notion-Kontos an. Sie werden nur an die Notion-Cloud gesendet.",
+        "es": "Inicie sesión con el correo y la contraseña de su cuenta Notion. Solo se envían a la nube de Notion."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/notion/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "Email",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Notion cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Notion, en secondes (une minute minimum).",
+        "de": "Wie oft die Notion-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee la nube de Notion, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +93,235 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "leak_detected",
+      "label": {
+        "en": "Leak detected",
+        "fr": "Fuite détectée",
+        "de": "Leck erkannt",
+        "es": "Fuga detectada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A Notion sensor detected water.",
+        "fr": "Un capteur Notion a détecté de l'eau.",
+        "de": "Ein Notion-Sensor hat Wasser erkannt.",
+        "es": "Un sensor Notion ha detectado agua."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Sensor name",
+            "fr": "Nom du capteur",
+            "de": "Sensorname",
+            "es": "Nombre del sensor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "smoke_detected",
+      "label": {
+        "en": "Smoke alarm",
+        "fr": "Alarme fumée",
+        "de": "Rauchalarm",
+        "es": "Alarma de humo"
+      },
+      "description": {
+        "en": "A Notion sensor raised a smoke alarm.",
+        "fr": "Un capteur Notion a déclenché une alarme fumée.",
+        "de": "Ein Notion-Sensor hat Rauchalarm ausgelöst.",
+        "es": "Un sensor Notion ha activado la alarma de humo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Sensor name",
+            "fr": "Nom du capteur",
+            "de": "Sensorname",
+            "es": "Nombre del sensor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "opening_changed",
+      "label": {
+        "en": "Door or window changed",
+        "fr": "Ouverture ou fermeture",
+        "de": "Tür oder Fenster geändert",
+        "es": "Puerta o ventana cambiada"
+      },
+      "description": {
+        "en": "A door, window or garage sensor opened or closed.",
+        "fr": "Un capteur de porte, fenêtre ou garage a changé.",
+        "de": "Ein Tür-, Fenster- oder Garagensensor hat geöffnet oder geschlossen.",
+        "es": "Un sensor de puerta, ventana o garaje se abrió o cerró."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "open",
+              "label": {
+                "en": "Open",
+                "fr": "Ouvert",
+                "de": "Offen",
+                "es": "Abierto"
+              }
+            },
+            {
+              "value": "closed",
+              "label": {
+                "en": "Closed",
+                "fr": "Fermé",
+                "de": "Geschlossen",
+                "es": "Cerrado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Sensor name",
+            "fr": "Nom du capteur",
+            "de": "Sensorname",
+            "es": "Nombre del sensor"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_sensors",
+      "label": {
+        "en": "Refresh the sensors",
+        "fr": "Rafraîchir les capteurs",
+        "de": "Sensoren aktualisieren",
+        "es": "Actualizar los sensores"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Notion cloud now.",
+        "fr": "Lit le cloud Notion maintenant.",
+        "de": "Liest die Notion-Cloud jetzt.",
+        "es": "Lee la nube de Notion ahora."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "sensor_count",
+          "type": "number",
+          "label": {
+            "en": "Sensors found",
+            "fr": "Capteurs trouvés",
+            "de": "Gefundene Sensoren",
+            "es": "Sensores encontrados"
+          }
+        },
+        {
+          "key": "alert_count",
+          "type": "number",
+          "label": {
+            "en": "Leak and smoke alerts",
+            "fr": "Alertes fuite et fumée",
+            "de": "Leck- und Rauchalarme",
+            "es": "Alertas de fuga y humo"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "notion_status",
+      "label": {
+        "en": "Notion monitoring",
+        "fr": "Surveillance Notion",
+        "de": "Notion-Überwachung",
+        "es": "Vigilancia Notion"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Leaks, smoke, open doors and temperatures.",
+        "fr": "Fuites, fumée, ouvertures et températures.",
+        "de": "Lecks, Rauch, offene Türen und Temperaturen.",
+        "es": "Fugas, humo, aperturas y temperaturas."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 30
     }
   ]
 }
