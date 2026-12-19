@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f3d3e"/>
+      <stop offset="1" stop-color="#1f7a6d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- house with a shield-like sensor dot and signal waves -->
+  <g transform="translate(400 190)" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-110 20 L0 -80 L110 20 M-85 5 V95 H85 V5"/>
+    <circle cx="0" cy="45" r="14" fill="#ffd166" stroke="none"/>
+    <path d="M-40 45 a40 40 0 0 1 0 0 M-32 20 a45 45 0 0 0 0 50 M32 20 a45 45 0 0 1 0 50" stroke="#ffd166" stroke-width="9"/>
+  </g>
+  <text x="400" y="385" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Notion</text>
+  <text x="400" y="450" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="44" fill="#bfeee4">Home Monitoring</text>
+  <text x="400" y="495" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#8fd3c5">open/close · leak · smoke · temperature</text>
+</svg>

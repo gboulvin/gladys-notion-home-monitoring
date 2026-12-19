@@ -1,6 +1,6 @@
 # Notion Home Monitoring
 
-Notion monitoring sensors: open/close, leak, smoke, temperature
+Notion monitoring sensors: open/close, leak, smoke, temperature. The integration reads your Notion account in the cloud (there is no local API).
 
 ## Installation
 
@@ -10,11 +10,17 @@ Notion monitoring sensors: open/close, leak, smoke, temperature
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab, enter the **email** and **password** of your Notion account and save. Use **Test the connection** to check them. The refresh interval (60 s minimum, 300 s by default) sets how often the Notion cloud is read. Your credentials are only sent to the Notion cloud.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open the **Discovery** tab: each Notion sensor becomes a device, with one feature per measure: **leak** (1 = water detected), **open** (1 = open) for doors, windows, garage doors and safes, **smoke** (1 = alarm) and **temperature** (°C). The sensors are read-only.
+
+## Scenes and dashboards
+
+- **Triggers**: _Leak detected_, _Smoke alarm_ and _Door or window changed_ (filter on the sensor and on open/closed). Variables: `name`, `state`. One event is fired per change, never on the first read.
+- **Action**: _Refresh the sensors_ reads the Notion cloud now (outputs: sensors found, leak and smoke alerts).
+- **Widget** _Notion monitoring_: connection, sensor count, leak, smoke and open counters, live temperatures and a refresh button.
 
 ## Help
 
