@@ -8,8 +8,8 @@
     "de": "Notion-Sensoren: Öffnung, Leck, Rauch und Temperatur",
     "es": "Sensores Notion: apertura, fugas, humo y temperatura"
   },
-  "version": "1.1.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-notion-home-monitoring:1.1.0",
+  "version": "1.1.1",
+  "docker_image": "ghcr.io/gboulvin/gladys-notion-home-monitoring:1.1.1",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-notion-home-monitoring/main/cover.png",
   "categories": ["security"],
